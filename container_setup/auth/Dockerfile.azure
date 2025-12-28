@@ -1,0 +1,13 @@
+# microsoft oauth2 reverse proxy image
+FROM quay.io/oauth2-proxy/oauth2-proxy:v7.13.0
+
+COPY data/oauth2-proxy.cfg /oauth2-proxy/oauth2-proxy.cfg
+COPY --chmod=777 data/tls/template.key /oauth2-proxy/tls/template.key
+COPY --chmod=777 data/tls/template.crt /oauth2-proxy/tls/template.crt
+COPY data/certs /oauth2-proxy/certs
+
+# orig entry point:
+# ENTRYPOINT ["/bin/oauth2-proxy"]
+ENTRYPOINT ["/bin/oauth2-proxy", "--config", "/oauth2-proxy/oauth2-proxy.cfg"]
+
+
